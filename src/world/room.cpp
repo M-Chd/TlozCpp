@@ -62,32 +62,24 @@ namespace tloz
 		}
 	}
 
-	bool Room::isPositionFree(Vector2 next_pos, const Rectangle& collision_box) const
+	bool Room::isPositionFree(Vector2 center, const Rectangle& box) const
 	{	
-		int length = (int)collision_box.width;
-		int height = (int)collision_box.height;
-		int x = (int)next_pos.x - (int)collision_box.width/2;
-		int lx = x + length - 1;
-		int y = ((int)next_pos.y - (int)collision_box.height/2 )- ROOM_OFFSET_Y;
-		int ly = y + height - 1;
+		int w = (int)box.width;
+		int h = (int)box.height;
+		int x0 = (int)center.x - w / 2;
+		int y0 = (int)center.y - h / 2 - ROOM_OFFSET_Y;
+		int x1 = x0 + w - 1;
+		int y1 = y0 + h - 1;
 
+		if (x0 < 0 || y0 < 0) return false;
 
-		int l_col = x / TILE_SIZE;
-		int r_col = lx / TILE_SIZE;
-		int up_ln = y / TILE_SIZE;
-		int down_ln = ly / TILE_SIZE;
+		int l_col = x0 / TILE_SIZE;
+		int r_col = x1 / TILE_SIZE;
+		int up_ln = y0 / TILE_SIZE;
+		int down_ln = y1 / TILE_SIZE;
 
-		if (x < 0 || y < 0 || r_col >= ROOM_LENGTH || down_ln >= ROOM_HEIGHT)
-			return false;
-
-		if (!isWalkableAt(up_ln,l_col)   ||
-			!isWalkableAt(up_ln,r_col)   ||
-			!isWalkableAt(down_ln,l_col) ||
-			!isWalkableAt(down_ln, r_col))
-		{
-			return false;
-		}
-		return true;
+		return isWalkableAt(up_ln, l_col) && isWalkableAt(up_ln, r_col) &&
+			isWalkableAt(down_ln, l_col) && isWalkableAt(down_ln, r_col);
 	}
 
 	bool Room::isWalkableAt(int ln, int col) const
