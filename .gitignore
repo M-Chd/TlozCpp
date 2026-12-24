@@ -1,6 +1,7 @@
 docs/
 .vscode/
 src/lab/
+.idea/
 
 # Prerequisites
 *.d

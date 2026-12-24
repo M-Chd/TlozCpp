@@ -24,14 +24,14 @@ namespace tloz
 	struct Tile
 	{
 
-		Tile() {};
-		Tile(TileType type, TileTexture texture) :
+		Tile() = default;
+		Tile(const TileType type, const TileTexture texture) :
 			tile_type(type), tile_texture(texture){}
 
 		void draw(Vector2) const;
-		bool isWalkable();
+		bool isWalkable() const;
 
-		TileType	tile_type{TileType::none};
-		TileTexture tile_texture{ TileTexture::none };
+		TileType		tile_type{TileType::none};
+		TileTexture		tile_texture{ TileTexture::none };
 	};
 }

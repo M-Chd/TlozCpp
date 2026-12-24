@@ -12,7 +12,7 @@ namespace tloz
 	inline constexpr std::array<std::string_view, 11> room_test = {
 		"WWWWWWWWWWWWWWWW",
 		"................",
-		".....WWW.....WWW",
+		".....WW......WWW",
 		"www.............",
 		"www.............",
 		"www.............",

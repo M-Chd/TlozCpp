@@ -2,29 +2,29 @@
 
 namespace tloz
 {
-	void Tile::draw(Vector2 pos) const
+	void Tile::draw(const Vector2 pos) const
 	{
 		switch (this->tile_type)
 		{
 		case TileType::wall:
-			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, BROWN);
+			DrawRectangleLines(static_cast<int>(pos.x), static_cast<int>(pos.y), TILE_SIZE, TILE_SIZE, BROWN);
 			break;
 		case TileType::water:
-			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, BLUE);
+			DrawRectangleLines(static_cast<int>(pos.x), static_cast<int>(pos.y), TILE_SIZE, TILE_SIZE, BLUE);
 			break;
 		case TileType::ground:
-			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, WHITE);
+			DrawRectangleLines(static_cast<int>(pos.x), static_cast<int>(pos.y), TILE_SIZE, TILE_SIZE, WHITE);
 			break;
 		case TileType::air:
-			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, GRAY);
+			DrawRectangleLines(static_cast<int>(pos.x), static_cast<int>(pos.y), TILE_SIZE, TILE_SIZE, GRAY);
 			break;
 		default:
-			DrawRectangleLines((int)pos.x, (int)pos.y, TILE_SIZE, TILE_SIZE, GRAY);
+			DrawRectangleLines(static_cast<int>(pos.x), static_cast<int>(pos.y), TILE_SIZE, TILE_SIZE, GRAY);
 			break;
 		};
 	}
 
-	bool Tile::isWalkable()
+	bool Tile::isWalkable() const
 	{
 		switch (tile_type)
 		{
